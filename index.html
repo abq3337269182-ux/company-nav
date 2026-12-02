@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公司信息导航</title>
+  <link rel="stylesheet" href="figma-tokens.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body id="top">
+  <div class="nw-shell">
+    <aside class="nw-sidebar" aria-label="页面导航">
+      <a class="nw-workspace" href="#top">
+        <span class="nw-badge" aria-hidden="true">司</span>
+        <span>公司信息导航</span>
+      </a>
+
+      <nav class="nw-nav-group" aria-label="主导航">
+        <a class="nw-menu" href="#top" aria-current="location"><span class="nw-icon-slot"><img class="nw-icon" src="assets/home.svg" width="16" height="14" alt=""></span><span>首页</span></a>
+        <a class="nw-menu" href="#entries"><span class="nw-icon-slot"><img class="nw-icon" src="assets/table.svg" width="16" height="12" alt=""></span><span>常用入口</span></a>
+        <a class="nw-menu" href="#notices"><span class="nw-icon-slot"><img class="nw-icon" src="assets/page.svg" width="16" height="16" alt=""></span><span>公司公告</span></a>
+      </nav>
+
+      <div class="nw-nav-group nw-nav-group--secondary" aria-label="快捷直达">
+        <div class="nw-nav-label">快捷直达</div>
+        <a class="nw-menu" href="https://abq3337269182-ux.github.io/approval-guide/" target="_blank" rel="noopener noreferrer"><span class="nw-icon-slot"><img class="nw-icon" src="assets/page.svg" width="16" height="16" alt=""></span><span>Lark 审批说明手册</span><span class="nw-menu-ext" aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <div class="nw-main">
+      <header class="nw-topbar">
+        <div class="nw-breadcrumbs">
+          <a class="nw-crumb" href="#top"><img class="nw-icon" src="assets/compass-topbar.png" width="20" height="20" alt=""><span>公司信息导航</span></a>
+          <span class="nw-crumb-sep" aria-hidden="true">/</span>
+          <span class="nw-crumb-current"><img class="nw-icon" src="assets/compass-master.png" width="16" height="16" alt=""><span>首页</span></span>
+        </div>
+        <span class="nw-topbar-meta">更新于 2026-12-02</span>
+      </header>
+
+      <main class="nw-content">
+        <section class="nw-hero">
+          <div class="nw-hero-copy">
+            <h1>公司信息导航</h1>
+            <p>公司公告与常用资料统一入口，点对应卡片直达原页面。</p>
+          </div>
+        </section>
+
+        
+
+        <div class="nw-grid">
+          <section class="nw-col" id="entries" aria-labelledby="heading-entries">
+            <div class="nw-section-head">
+              <h2 id="heading-entries">常用入口</h2>
+            </div>
+
+            <a class="nw-featured nw-tile--link" href="https://abq3337269182-ux.github.io/approval-guide/" target="_blank" rel="noopener noreferrer" data-searchable="Lark 审批说明手册 采购申请、公司费用、个人垫付及日本电车报销说明统一入口。提交 Lark 审批前，先在这里查看对应流程与填报演示视频。 审批办事 含操作视频 审批 采购 公司费用 个人垫付 日本电车 报销 视频">
+              <div class="nw-tags">
+                <span class="nw-tag nw-tag--blue">审批办事</span>
+                <span class="nw-tag nw-tag--green">含操作视频</span>
+                <span class="nw-date">2026-12-02</span>
+              </div>
+              <h3>Lark 审批说明手册</h3>
+              <p>采购申请、公司费用、个人垫付及日本电车报销说明统一入口。提交 Lark 审批前，先在这里查看对应流程与填报演示视频。</p>
+              <span class="nw-tile-cta nw-tile-cta--brand">打开审批说明手册 <span aria-hidden="true">→</span></span>
+            </a>
+            
+          </section>
+
+          <aside class="nw-col" id="notices" aria-labelledby="heading-notices">
+            <div class="nw-section-head">
+              <h2 id="heading-notices">公司公告</h2>
+            </div>
+
+            <section class="nw-note-card" data-searchable="新版《Lark 审批说明手册》已上线 提交采购、公司费用、个人垫付或日本电车报销前，请先进入审批说明手册核对流程与附件要求。本页仅作信息导航，实际申请请在 Lark 审批中提交。 置顶公告 2026-12-02">
+              <div class="nw-tags">
+                <span class="nw-tag nw-tag--yellow">置顶公告</span>
+                <span class="nw-date">2026-12-02</span>
+              </div>
+              <h3>新版《Lark 审批说明手册》已上线</h3>
+              <p>提交采购、公司费用、个人垫付或日本电车报销前，请先进入审批说明手册核对流程与附件要求。本页仅作信息导航，实际申请请在 Lark 审批中提交。</p>
+              
+            </section>
+          </aside>
+        </div>
+
+        <footer class="nw-footer">
+          <span>公司信息导航 · 仅提供入口与说明，实际审批请在 Lark 提交</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script defer src="portal.js"></script>
+</body>
+</html>

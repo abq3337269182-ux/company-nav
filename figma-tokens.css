@@ -1,0 +1,108 @@
+/* Extracted directly from Figma file Notion-WIP (Is29unCfTEcHgiXo5QTN1K)
+ * Collection 1 variables, Text Styles, Effect Styles + Notion Tag palette. */
+:root {
+  /* Surfaces & Backgrounds */
+  --nw-page: #ffffff;
+  --nw-box: #ffffff;
+  --nw-sidebar: #f8f8f7;
+  --nw-note: #fbf3db;
+  --nw-hover: rgba(0, 0, 0, 0.03);
+  --nw-active: rgba(0, 0, 0, 0.03);
+  --nw-tabs: rgba(0, 0, 0, 0.04);
+  --nw-menu-active: rgba(55, 53, 47, 0.06);
+  --nw-btn-disabled: rgba(84, 72, 49, 0.04);
+  --nw-placeholder: rgba(166, 162, 153, 0.10);
+  --nw-initials: #0688d2;
+  --nw-hq: rgba(224, 124, 57, 0.27);
+  --nw-dialog-dark: #1d1b16;
+  --nw-dialog-dark-btn: rgba(255, 255, 255, 0.08);
+
+  /* Text & Icon Foregrounds */
+  --nw-fg-primary: #32302c;
+  --nw-fg-secondary: #5f5e5b;
+  --nw-fg-weak: #73726e;
+  --nw-fg-support: #91918e;
+  --nw-fg-disabled: rgba(70, 68, 64, 0.45);
+  --nw-btn-disabled-fg: rgba(81, 73, 60, 0.32);
+  --nw-icon: rgba(71, 70, 68, 0.60);
+  --nw-dialog-fg: #ffffff;
+
+  /* Borders & Brand */
+  --nw-border: rgba(84, 72, 49, 0.08);
+  --nw-border-strong: rgba(55, 53, 47, 0.16);
+  --nw-radio-border: rgba(84, 72, 49, 0.15);
+  --nw-brand: #2383e2;
+  --nw-brand-hover: #1b6ec2;
+  --nw-brand-subtle: rgba(35, 131, 226, 0.07);
+  --nw-brand-ring: rgba(35, 131, 226, 0.22);
+
+  /* Notion Semantic Tag Palette (Unofficial Notion Design System v1.1) */
+  --nw-tag-default-bg: #f1f1ef;
+  --nw-tag-default-fg: #5f5e5b;
+  --nw-tag-blue-bg: #e7f3f8;
+  --nw-tag-blue-fg: #23618d;
+  --nw-tag-green-bg: #edf3ec;
+  --nw-tag-green-fg: #34674a;
+  --nw-tag-orange-bg: #faebdd;
+  --nw-tag-orange-fg: #96511c;
+  --nw-tag-red-bg: #fdebec;
+  --nw-tag-red-fg: #9f3229;
+  --nw-tag-yellow-bg: #fbf3db;
+  --nw-tag-yellow-fg: #6f5318;
+  --nw-danger: #c93b33;
+  --nw-danger-bg: #fdebec;
+
+  /* Spacers (Collection 1) */
+  --nw-space-200: 4px;
+  --nw-space-300: 6px;
+  --nw-space-400: 8px;
+  --nw-space-500: 10px;
+  --nw-space-600: 12px;
+
+  /* Radii (Collection 1) */
+  --nw-radius-tight: 3px;
+  --nw-radius-note: 4px;
+  --nw-radius-initials: 4px;
+  --nw-radius-base: 6px;
+  --nw-radius-tabs: 8px;
+  --nw-radius-dialog: 10px;
+  --nw-radius-box: 12px;
+  --nw-radius-tile: 16px;
+
+  /* Database & Document subtle surfaces */
+  --nw-surface-subtle: #fbfbfa;
+  --nw-row-hover: #f9f9f8;
+  --nw-border-subtle: rgba(84, 72, 49, 0.06);
+
+  /* Sizing */
+  --nw-menu-height: 30px;
+
+  /* Typography */
+  --nw-font-sans: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --nw-font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas, monospace;
+
+  /* Effect Styles */
+  --nw-shadow-sidebar: inset -1px 0 0 rgba(84, 72, 49, 0.08);
+  --nw-shadow-tile: 0 12px 32px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --nw-shadow-tile-hover: 0 12px 32px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(55, 53, 47, 0.12);
+  --nw-shadow-box: 0 12px 32px rgba(0, 0, 0, 0.03), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --nw-shadow-dialog: 0 14px 36px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(84, 72, 49, 0.09);
+  --nw-shadow-dialog-dark: 0 14px 36px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  /* Compatibility aliases */
+  --background: var(--nw-page);
+  --foreground: var(--nw-fg-primary);
+  --muted: var(--nw-fg-secondary);
+  --card: var(--nw-box);
+  --secondary: var(--nw-sidebar);
+  --border: var(--nw-border);
+  --border-strong: var(--nw-border-strong);
+  --primary: var(--nw-brand);
+  --accent: var(--nw-brand-subtle);
+  --radius: var(--nw-radius-base);
+  --font-sans: var(--nw-font-sans);
+  --font-mono: var(--nw-font-mono);
+  --hover: var(--nw-hover);
+  --disabled: var(--nw-btn-disabled-fg);
+  --tile-shadow: var(--nw-shadow-tile);
+}

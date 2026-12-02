@@ -1,0 +1,776 @@
+/* Company Navigation Portal — built strictly on Figma Notion-WIP tokens & components */
+
+:root {
+  color-scheme: light;
+  --nw-brand-text: #1764b1;
+  --nw-featured-bg: #eef5fc;
+  --nw-featured-border: rgba(35, 131, 226, 0.16);
+  --nw-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--nw-page);
+  color: var(--nw-fg-primary);
+  font-family: var(--nw-font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(35, 131, 226, 0.18);
+  color: var(--nw-fg-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--nw-brand-text);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--nw-brand-text);
+  text-underline-offset: 3px;
+}
+
+/* Shell: Figma Page 29:1838 (248px sidebar + fluid main area) */
+.nw-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 460px;
+  background: var(--nw-page);
+}
+
+/* Sidebar: Figma 29:1839 */
+.nw-sidebar {
+  background: var(--nw-sidebar);
+  box-shadow: var(--nw-shadow-sidebar);
+  padding: 10px 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: 100%;
+}
+
+.nw-workspace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: var(--nw-radius-base);
+  color: var(--nw-fg-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 140ms ease;
+}
+
+.nw-workspace:hover {
+  background: var(--nw-hover);
+}
+
+.nw-badge {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: var(--nw-radius-initials);
+  background: var(--nw-initials);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.nw-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nw-nav-label {
+  padding: 6px 8px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--nw-fg-weak);
+  line-height: 16px;
+}
+
+/* Menu Item -> Navigation 1:114 (30px height, 6px radius) */
+.nw-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--nw-menu-height);
+  padding: 4px 8px;
+  border-radius: var(--nw-radius-base);
+  color: var(--nw-fg-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nw-menu:hover {
+  background: var(--nw-hover);
+  color: var(--nw-fg-primary);
+}
+
+.nw-menu[aria-current="location"] {
+  background: var(--nw-menu-active);
+  color: var(--nw-fg-primary);
+  font-weight: 600;
+}
+
+.nw-icon-slot {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nw-icon {
+  display: block;
+  flex: none;
+}
+
+.nw-menu-ext {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--nw-fg-support);
+}
+
+/* Main panel */
+.nw-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar -> Page 29:2254 / Home 29:1837 (44px height) */
+.nw-topbar {
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--nw-page);
+  border-bottom: 1px solid var(--nw-border-subtle);
+}
+
+.nw-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--nw-fg-secondary);
+}
+
+.nw-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nw-fg-primary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 3px 6px;
+  border-radius: var(--nw-radius-base);
+  transition: background-color 140ms ease;
+}
+
+.nw-crumb:hover {
+  background: var(--nw-hover);
+}
+
+.nw-crumb-sep {
+  color: var(--nw-fg-support);
+  user-select: none;
+}
+
+.nw-crumb-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nw-fg-secondary);
+}
+
+.nw-topbar-meta {
+  font-size: 12px;
+  color: var(--nw-fg-weak);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page canvas */
+.nw-content {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 28px 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Page header */
+.nw-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nw-hero-copy {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.nw-hero h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--nw-fg-primary);
+}
+
+.nw-hero p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--nw-fg-secondary);
+  max-width: 60ch;
+}
+
+.nw-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Figma Controls: Button -> Border (42:1603) & Button -> Ghost -> Brand (1:1508) */
+a.nw-btn,
+a.nw-btn:link,
+a.nw-btn:visited,
+a.nw-tile--link,
+a.nw-tile--link:link,
+a.nw-tile--link:visited {
+  text-decoration: none;
+}
+
+.nw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: var(--nw-radius-base);
+  border: 1px solid var(--nw-border-strong);
+  background: var(--nw-box);
+  color: var(--nw-fg-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms var(--nw-ease-out);
+}
+
+.nw-btn:hover {
+  background: var(--nw-hover);
+}
+
+.nw-btn:active {
+  transform: scale(0.975);
+}
+
+.nw-btn--brand {
+  color: var(--nw-brand-text);
+  border-color: rgba(35, 131, 226, 0.28);
+  background: var(--nw-box);
+}
+
+.nw-btn--brand:hover {
+  background: var(--nw-brand-subtle);
+  border-color: rgba(35, 131, 226, 0.42);
+}
+
+.nw-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--nw-brand-text);
+  padding: 0 8px;
+}
+
+.nw-btn--ghost:hover {
+  background: var(--nw-brand-subtle);
+}
+
+/* Search bar (Figma Border control + search.svg) */
+.nw-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nw-input-wrap {
+  flex: 1 1 240px;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--nw-radius-base);
+  border: 1px solid var(--nw-border-strong);
+  background: var(--nw-box);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.nw-input-wrap:focus-within {
+  border-color: var(--nw-brand);
+  box-shadow: 0 0 0 3px var(--nw-brand-ring);
+}
+
+.nw-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 5px 0;
+  background: transparent;
+  color: var(--nw-fg-primary);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  caret-color: var(--nw-brand);
+}
+
+.nw-input-wrap input::placeholder {
+  color: var(--nw-fg-weak);
+}
+
+.nw-input-wrap input:focus-visible {
+  outline: none;
+}
+
+.nw-search-status {
+  font-size: 12px;
+  color: var(--nw-fg-weak);
+}
+
+/* Main two-column grid (mirrors Notion-WIP Team Tasks winning rhythm) */
+.nw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.nw-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nw-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nw-section-head h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--nw-fg-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Semantic Tag Pills (from Notion-WIP figma-tokens.css) */
+.nw-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nw-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--nw-radius-note);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nw-tag--default { background: var(--nw-tag-default-bg); color: var(--nw-tag-default-fg); }
+.nw-tag--blue    { background: var(--nw-tag-blue-bg);    color: var(--nw-tag-blue-fg); }
+.nw-tag--green   { background: var(--nw-tag-green-bg);   color: var(--nw-tag-green-fg); }
+.nw-tag--orange  { background: var(--nw-tag-orange-bg);  color: var(--nw-tag-orange-fg); }
+.nw-tag--yellow  { background: var(--nw-tag-yellow-bg);  color: var(--nw-tag-yellow-fg); }
+.nw-tag--red     { background: var(--nw-tag-red-bg);     color: var(--nw-tag-red-fg); }
+
+.nw-date {
+  font-size: 12px;
+  color: var(--nw-fg-weak);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Figma Tile 11:825 — Featured Primary Card */
+.nw-featured {
+  background: var(--nw-featured-bg);
+  border: 1px solid var(--nw-featured-border);
+  border-radius: var(--nw-radius-tile);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: inherit;
+  transition: box-shadow 180ms var(--nw-ease-out), border-color 180ms ease, transform 180ms var(--nw-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nw-featured.nw-tile--link:hover {
+    border-color: rgba(35, 131, 226, 0.34);
+    box-shadow: var(--nw-shadow-tile-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.nw-tile-cta--brand {
+  border-color: rgba(35, 131, 226, 0.28);
+  color: var(--nw-brand-text);
+  margin-top: 6px;
+}
+
+.nw-featured h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--nw-fg-primary);
+}
+
+.nw-featured p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--nw-fg-secondary);
+}
+
+.nw-featured-foot {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 2-column sub-cards grid */
+.nw-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Figma Tile 11:825 — Entry Card */
+.nw-tile {
+  background: var(--nw-box);
+  border-radius: var(--nw-radius-tile);
+  box-shadow: var(--nw-shadow-tile);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 180ms var(--nw-ease-out), transform 180ms var(--nw-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nw-tile--link:hover {
+    box-shadow: var(--nw-shadow-tile-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.nw-tile--link:active {
+  transform: scale(0.985);
+}
+
+.nw-tile h3 {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--nw-fg-primary);
+}
+
+.nw-tile p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--nw-fg-secondary);
+}
+
+a.nw-tile--link,
+a.nw-tile--link * {
+  text-decoration: none;
+}
+
+.nw-tile-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--nw-radius-base);
+  border: 1px solid var(--nw-border-strong);
+  background: var(--nw-box);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--nw-fg-primary);
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.nw-tile--link:hover .nw-tile-cta {
+  border-color: rgba(35, 131, 226, 0.36);
+  background: var(--nw-brand-subtle);
+  color: var(--nw-brand-text);
+}
+
+/* Figma Note 27:1231 — Announcement Card */
+.nw-note-card {
+  background: var(--nw-note);
+  border: 1px solid rgba(111, 83, 24, 0.14);
+  border-radius: var(--nw-radius-tile);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nw-note-card h3 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--nw-fg-primary);
+}
+
+.nw-note-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4f4324;
+}
+
+.nw-note-card .nw-tag--yellow {
+  background: rgba(111, 83, 24, 0.11);
+  color: #5b4310;
+}
+
+.nw-note-card .nw-date {
+  color: #6b5626;
+}
+
+/* Process Reminder Tile */
+.nw-steps {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nw-steps li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.nw-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--nw-tag-default-bg);
+  color: var(--nw-fg-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  margin-top: 1px;
+}
+
+.nw-step-body strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nw-fg-primary);
+  margin-bottom: 2px;
+}
+
+.nw-step-body span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--nw-fg-secondary);
+}
+
+/* Empty filter state */
+.nw-empty {
+  padding: 20px;
+  border-radius: var(--nw-radius-box);
+  background: var(--nw-surface-subtle);
+  border: 1px dashed var(--nw-border-strong);
+  color: var(--nw-fg-secondary);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Footer */
+.nw-footer {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--nw-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--nw-fg-weak);
+}
+
+/* Responsive: tablet & narrow desktop (<= 880px) */
+@media (max-width: 880px) {
+  .nw-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nw-sidebar {
+    position: static;
+    min-height: 0;
+    padding: 8px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: inset 0 -1px 0 var(--nw-border);
+  }
+
+  .nw-nav-group {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nw-nav-group--secondary {
+    display: none;
+  }
+
+  .nw-menu {
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+
+  .nw-content {
+    padding: 20px 18px 28px;
+  }
+
+  .nw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Responsive: mobile (<= 560px) */
+@media (max-width: 560px) {
+  .nw-topbar {
+    padding: 0 14px;
+  }
+
+  .nw-content {
+    padding: 18px 14px 24px;
+    gap: 18px;
+  }
+
+  .nw-hero h1 {
+    font-size: 26px;
+  }
+
+  .nw-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nw-menu,
+  .nw-btn {
+    min-height: 40px;
+  }
+
+  .nw-input-wrap {
+    max-width: none;
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
