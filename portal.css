@@ -1,4 +1,4 @@
-/* Company Navigation Portal — built strictly on Figma Notion-WIP tokens & components */
+﻿/* Company Navigation Portal — built strictly on Figma Notion-WIP tokens & components */
 
 :root {
   color-scheme: light;
@@ -574,10 +574,56 @@ a.nw-tile--link * {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.nw-tile--link:hover .nw-tile-cta {
+.nw-tile--link:hover .nw-tile-cta,
+a.nw-tile-cta:hover {
   border-color: rgba(35, 131, 226, 0.36);
   background: var(--nw-brand-subtle);
   color: var(--nw-brand-text);
+}
+
+.nw-section-head--spaced {
+  margin-top: 10px;
+}
+
+.nw-section-meta {
+  font-size: 12px;
+  color: var(--nw-fg-weak);
+}
+
+.nw-tile--panel {
+  border: 1px solid var(--nw-border-subtle);
+  box-shadow: none;
+  padding: 18px 20px;
+  gap: 8px;
+}
+
+.nw-tile--panel h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.nw-tile--panel p {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+}
+
+.nw-tile-actions {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nw-tile-actions .nw-tile-cta {
+  margin-top: 0;
+}
+
+.nw-tile-hint {
+  font-size: 12px;
+  color: var(--nw-fg-weak);
+  margin-left: 2px;
 }
 
 /* Figma Note 27:1231 — Announcement Card */
